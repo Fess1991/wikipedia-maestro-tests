@@ -1,0 +1,12 @@
+# TC-07. Приложение перезапускается без падения и остаётся рабочим
+# (launchApp без clearState — состояние сохраняется)
+appId: org.wikipedia
+name: "TC-07 Перезапуск приложения"
+---
+- launchApp:
+    clearState: true
+- runFlow: _common/skip_onboarding.yaml
+- stopApp
+- launchApp
+- assertVisible: "Search|Поиск"
+- assertNotVisible: "Unfortunately|keeps stopping|не отвечает"

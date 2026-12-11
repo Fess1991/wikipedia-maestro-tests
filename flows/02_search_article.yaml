@@ -1,0 +1,14 @@
+# TC-02. Поиск статьи по названию и открытие её из результатов
+appId: org.wikipedia
+name: "TC-02 Поиск статьи"
+---
+- launchApp:
+    clearState: true
+- runFlow: _common/skip_onboarding.yaml
+- runFlow:
+    file: _common/open_search.yaml
+    env:
+      QUERY: "Albert Einstein"
+- assertVisible: "Albert Einstein"
+- tapOn: "Albert Einstein"
+- assertVisible: "Albert Einstein"

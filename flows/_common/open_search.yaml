@@ -1,0 +1,7 @@
+# Общий под-флоу: открыть экран поиска и ввести запрос.
+# Параметр: ${QUERY}
+appId: org.wikipedia
+---
+- tapOn: "Search|Поиск"
+- tapOn: "Search Wikipedia|Поиск по Википедии"
+- inputText: ${QUERY}

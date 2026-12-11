@@ -1,0 +1,16 @@
+# TC-04. Открыть статью и прокрутить её вниз (проверка скролла WebView)
+appId: org.wikipedia
+name: "TC-04 Скролл статьи"
+---
+- launchApp:
+    clearState: true
+- runFlow: _common/skip_onboarding.yaml
+- runFlow:
+    file: _common/open_search.yaml
+    env:
+      QUERY: "Moon"
+- tapOn: "Moon"
+- scroll
+- scroll
+- scroll
+- assertVisible: "Moon"

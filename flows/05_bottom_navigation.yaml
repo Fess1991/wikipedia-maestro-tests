@@ -1,0 +1,13 @@
+# TC-05. Переключение по вкладкам нижней навигации
+appId: org.wikipedia
+name: "TC-05 Нижняя навигация"
+---
+- launchApp:
+    clearState: true
+- runFlow: _common/skip_onboarding.yaml
+- tapOn: "Saved|Сохранённые"
+- assertVisible: "Saved|Сохранённые"
+- tapOn: "Search|Поиск"
+- assertVisible: "Search Wikipedia|Поиск по Википедии"
+- tapOn: "More|Больше"
+- assertVisible: "Settings|Настройки"

@@ -1,0 +1,12 @@
+# TC-06. Открыть настройки через меню «More» и вернуться назад
+appId: org.wikipedia
+name: "TC-06 Открытие настроек"
+---
+- launchApp:
+    clearState: true
+- runFlow: _common/skip_onboarding.yaml
+- tapOn: "More|Больше"
+- tapOn: "Settings|Настройки"
+- assertVisible: "Settings|Настройки"
+- back
+- assertVisible: "Search|Поиск"

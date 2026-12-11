@@ -1,0 +1,12 @@
+# TC-03. Негативный сценарий: поиск по бессмысленной строке не даёт результатов
+appId: org.wikipedia
+name: "TC-03 Поиск без результатов"
+---
+- launchApp:
+    clearState: true
+- runFlow: _common/skip_onboarding.yaml
+- runFlow:
+    file: _common/open_search.yaml
+    env:
+      QUERY: "qzxqzxqzxqzx123456"
+- assertVisible: "No results|Нет результатов|Результатов не найдено"
