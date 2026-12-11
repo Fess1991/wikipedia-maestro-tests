@@ -12,7 +12,12 @@ jobs:
 
       - name: Zip flows
         run: cd flows && zip -r ../flows.zip .
-
+        
+      - name: Download APK
+        run: |
+          mkdir -p apk
+          curl -L -o apk/wikipedia.apk "https://github.com/Fess1991/wikipedia-maestro-tests/releases/download/v1/wikipedia.apk"
+            
       - name: Upload app
         id: app
         run: |
