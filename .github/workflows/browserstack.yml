@@ -1,0 +1,39 @@
+name: BrowserStack Maestro
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      BS_USER: ${{ secrets.BROWSERSTACK_USERNAME }}
+      BS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+      BS_DEVICE: "Google Pixel 8-14.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip flows
+        run: cd flows && zip -r ../flows.zip .
+
+      - name: Upload app
+        id: app
+        run: |
+          R=$(curl -s -u "$BS_USER:$BS_KEY" -X POST \
+            "https://api-cloud.browserstack.com/app-automate/maestro/v2/app" \
+            -F "file=@apk/wikipedia.apk")
+          echo "$R"
+          echo "url=$(echo "$R" | jq -r .app_url)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload test suite
+        id: suite
+        run: |
+          R=$(curl -s -u "$BS_USER:$BS_KEY" -X POST \
+            "https://api-cloud.browserstack.com/app-automate/maestro/v2/test-suite" \
+            -F "file=@flows.zip")
+          echo "$R"
+          echo "url=$(echo "$R" | jq -r .test_suite_url)" >> "$GITHUB_OUTPUT"
+
+      - name: Start build
+        run: |
+          curl -s -u "$BS_USER:$BS_KEY" -X POST \
+            "https://api-cloud.browserstack.com/app-automate/maestro/v2/android/build" \
+            -H "Content-Type: application/json" \
+            -d "{\"app\":\"${{ steps.app.outputs.url }}\",\"testSuite\":\"${{ steps.suite.outputs.url }}\",\"devices\":[\"$BS_DEVICE\"]}"
