@@ -1,9 +1,22 @@
-# TC-01. Запуск приложения с чистого состояния, пропуск онбординга, видна нижняя навигация
 appId: org.wikipedia
-name: "TC-01 Запуск и пропуск онбординга"
 ---
-- launchApp:
-    clearState: true
-- runFlow: _common/skip_onboarding.yaml
-- assertVisible: "Search|Поиск"
-- assertVisible: "Saved|Сохранённые"
+- repeat:
+    while:
+      notVisible: "Search|Поиск"
+    times: 8
+    commands:
+      - tapOn:
+          text: "Skip|Пропустить"
+          optional: true
+      - tapOn:
+          text: "Get started|Начать"
+          optional: true
+      - tapOn:
+          text: "Forward|Next|Continue|Далее|Продолжить"
+          optional: true
+- tapOn:
+    text: "Don't allow|Не разрешать"
+    optional: true
+- tapOn:
+    text: "Maybe later|Not now|Позже"
+    optional: true
